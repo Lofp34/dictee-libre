@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.zip
+*.wav
+*.webm
+*.m4a
+*.mp4
+node_modules/
+.pytest_cache/
+.ruff_cache/

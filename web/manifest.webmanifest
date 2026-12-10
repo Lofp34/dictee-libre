@@ -1,0 +1,31 @@
+{
+  "name": "Dictée Libre",
+  "short_name": "Dictée",
+  "lang": "fr",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9fc",
+  "theme_color": "#f9f9fc",
+  "icons": [
+    {
+      "src": "/icones/micro-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/micro-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/micro-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

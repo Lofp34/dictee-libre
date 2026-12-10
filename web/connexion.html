@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connexion à Dictée Libre</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="connexion">
+      <h1>Dictée Libre</h1>
+      <p>Recopie le code privé affiché au démarrage du serveur sur ton ordinateur.</p>
+      <form action="/connexion" method="post">
+        <label for="code">Code de connexion</label>
+        <input
+          id="code"
+          name="code"
+          type="password"
+          maxlength="32"
+          required
+          autocomplete="one-time-code"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button type="submit">Se connecter</button>
+      </form>
+    </main>
+  </body>
+</html>

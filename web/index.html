@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f9f9fc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Dictée" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icones/micro-180.png" />
+    <link rel="manifest" crossorigin="use-credentials" href="/manifest.webmanifest" />
+    <title>Dictée Libre</title>
+    <link rel="icon" href="icones/micro-32.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="formats.js"></script>
+    <script defer src="/turbo-session.js"></script>
+    <script defer src="/serveur.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <svg class="symboles" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-micro" viewBox="0 0 24 24">
+        <rect x="8" y="2.5" width="8" height="13" rx="4" />
+        <path d="M5 10v1.5a7 7 0 0 0 14 0V10m-7 8.5v3M9 22h6" />
+      </symbol>
+      <symbol id="i-fin" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.3" /></symbol>
+      <symbol id="i-reprise" viewBox="0 0 24 24">
+        <path d="m7 4 12 8-12 8z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="i-copier" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.6" />
+        <path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5" />
+      </symbol>
+      <symbol id="i-valide" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.4" /></symbol>
+      <symbol id="i-effacer" viewBox="0 0 24 24">
+        <path
+          d="M3.5 6.5h17M9 6V3.5h6V6m-9.5.5L6.6 20a1.5 1.5 0 0 0 1.5 1.4H16a1.5 1.5 0 0 0 1.5-1.4l1-13.5M10 10v7m4-7v7"
+        />
+      </symbol>
+      <symbol id="i-retour" viewBox="0 0 24 24">
+        <path d="m8 5-5 5 5 5m-4-5h10a6 6 0 0 1 0 12" transform="translate(0,-1.5)" />
+      </symbol>
+      <symbol id="i-aide" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.25" />
+        <path d="M9.3 9a2.8 2.8 0 0 1 5.5.6c0 2-2.8 2.3-2.8 4M12 17h.01" stroke-width="2" />
+      </symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6" /></symbol>
+      <symbol id="i-langue" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.6" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="9.6" />
+        <path d="M2.5 12h19" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+    </svg>
+
+    <header>
+      <img alt="" src="icones/micro-48.png" width="29" height="29" />
+      <h1>Dictée Libre</h1>
+      <label class="format" title="Choisir le format du texte">
+        <select id="format" disabled aria-label="Format du texte">
+          <option value="fidele">Dictée fidèle</option>
+          <option value="youtube">YouTube</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="x">X</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </label>
+      <button
+        id="aide"
+        class="picto"
+        type="button"
+        aria-label="Aide et connexion"
+        title="Aide et connexion"
+      >
+        <svg aria-hidden="true"><use href="#i-aide" /></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="turbo-options" aria-label="Mode de transcription">
+        <label for="traitement">Transcription</label
+        ><select id="traitement">
+          <option value="full">À l’arrêt</option>
+          <option value="blocks">Aperçu toutes les 30 s</option>
+          <option value="progressive">Aperçu progressif</option>
+        </select>
+      </section>
+      <p id="mesures" class="mesures" hidden></p>
+
+      <section id="studio" data-etat="repos" aria-label="Dictée vocale">
+        <div class="ligne">
+          <span class="statut"
+            ><span class="point"></span><span id="etat" role="status">Prêt à dicter</span></span
+          >
+          <span id="duree" aria-label="Durée de la dictée">00:00</span>
+        </div>
+        <canvas id="onde" height="54" aria-hidden="true"></canvas>
+        <div class="commandes">
+          <button id="principal" type="button" disabled>
+            <svg aria-hidden="true"><use href="#i-micro" /></svg><span>Dicter</span>
+          </button>
+          <button
+            id="pause"
+            class="secondaire picto"
+            type="button"
+            aria-label="Mettre en pause"
+            title="Mettre en pause"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#i-pause" /></svg>
+          </button>
+          <button
+            id="annuler"
+            class="secondaire picto"
+            type="button"
+            aria-label="Annuler la dictée"
+            title="Annuler la dictée"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#i-fermer" /></svg>
+          </button>
+          <button
+            id="nouveau"
+            class="secondaire"
+            type="button"
+            title="Commencer un nouveau texte"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#i-plus" /></svg>Nouveau
+          </button>
+        </div>
+      </section>
+      <p id="avis" hidden></p>
+      <p id="alerte" role="alert" hidden></p>
+      <section class="redaction" aria-label="Texte modifiable">
+        <div class="ligne legende">
+          <label id="legendeTexte" for="texte">Mon texte</label>
+          <span id="compteur">0 caractère</span>
+        </div>
+        <textarea
+          id="texte"
+          placeholder="Ta dictée apparaîtra ici. Tu pourras la relire et la modifier."
+          lang="fr"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="sentences"
+          aria-describedby="compteur"
+          disabled
+        ></textarea>
+        <p id="provisoire" class="provisoire" hidden></p>
+      </section>
+      <div class="actions">
+        <button id="effacer" type="button" disabled>
+          <svg aria-hidden="true"><use href="#i-effacer" /></svg><span>Effacer</span>
+        </button>
+        <button
+          id="copier"
+          type="button"
+          title="Copier le texte"
+          aria-keyshortcuts="Meta+Enter Control+Enter"
+          disabled
+        >
+          <svg aria-hidden="true"><use href="#i-copier" /></svg><span>Copier le texte</span>
+        </button>
+      </div>
+      <p class="conseil" id="conseil" role="status">
+        Après la transcription, appuie longuement pour coller.
+      </p>
+    </main>
+
+    <dialog id="guide" aria-labelledby="titre-aide">
+      <div class="ligne">
+        <h2 id="titre-aide">Aide et connexion</h2>
+        <button id="fermer" class="picto" type="button" aria-label="Fermer">
+          <svg aria-hidden="true"><use href="#i-fermer" /></svg>
+        </button>
+      </div>
+      <p>
+        Appuie sur <strong>Dicter</strong>. Quand le point rouge apparaît, parle, puis choisis
+        <strong>Transcrire et copier</strong>. Si ton téléphone refuse la copie automatique, utilise
+        <strong>Copier le texte</strong>.
+      </p>
+      <p>
+        Le bouton de pause permet de reprendre la même prise. <strong>Dicter la suite</strong> ajoute un
+        paragraphe au texte. <strong>Nouveau</strong> le remplace après une transcription réussie.
+      </p>
+      <h3>Préparer un commentaire</h3>
+      <p>
+        La dictée fidèle apparaît d’abord. Si Ollama est configuré, choisis ensuite le réseau en haut
+        pour transformer ton texte. Reviens à <strong>Dictée fidèle</strong> pour retrouver tes mots.
+        Vérifie le commentaire avant de le publier.
+      </p>
+      <h3>Installer sur l’iPhone</h3>
+      <p>
+        Dans Safari, ouvre le menu de partage, choisis <strong>Sur l’écran d’accueil</strong>, active
+        <strong>Ouvrir comme app web</strong> si l’option apparaît, puis touche <strong>Ajouter</strong>.
+      </p>
+      <h3>Accès privé</h3>
+      <p id="connexion">
+        Garde ton serveur de dictée allumé. Autorise le micro et garde la dictée au premier plan. Après
+        10 minutes, la prise s’arrête. Touche Transcrire pour l’envoyer.
+      </p>
+      <p>
+        La croix annule la prise. Les deux modes d’aperçu envoient le son à ton serveur pendant que tu
+        parles. Le mode « À l’arrêt » l’envoie à la fin. Pour YouTube, LinkedIn et X, seul le texte est
+        transmis à Ollama. Rien n’est publié. Le brouillon reste dans la session de cette page.
+      </p>
+      <button type="button" id="tester">
+        <svg aria-hidden="true"><use href="#i-retry" /></svg>Tester la connexion
+      </button>
+      <p id="diagnostic" role="status" hidden></p>
+    </dialog>
+  </body>
+</html>
